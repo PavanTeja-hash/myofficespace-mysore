@@ -60,13 +60,14 @@
     var img = wrap.querySelector('img');
     wrap.classList.add('rv');
     wrap._key = key; wrap._scale = scale !== false; wrap._w = w;
-    img.loading = 'lazy';
+    img.loading = 'eager';
+    setImg(img, key, w); wrap._loaded = true;
     gsap.set(img, { clipPath: 'inset(100% 0% 0% 0%)' });
     revealIO.observe(wrap);
   }
   function runReveal(wrap) {
     var img = wrap.querySelector('img');
-    setImg(img, wrap._key, wrap._w);
+    if (!wrap._loaded) setImg(img, wrap._key, wrap._w);
     whenReady(img).then(function () {
       var from = { clipPath: 'inset(100% 0% 0% 0%)' }, to = { clipPath: 'inset(0% 0% 0% 0%)', duration: reduced ? 0.01 : 1.1, ease: 'power3.out', overwrite: true };
       if (wrap._scale) { from.scale = 1.14; to.scale = 1; }
@@ -363,7 +364,7 @@
       img.alt = i < keys.length ? d.name + ' workspace photo ' + (i + 1) : '';
       img.dataset.sizes = '(max-width: 900px) 70vw, 34vw';
       f.appendChild(img); tr.appendChild(f);
-      prepReveal(f, k, false, 1600);
+      img.loading = 'eager'; setImg(img, k, 1400);
     });
     centreStack._tw = gsap.to(tr, { xPercent: -50, duration: reduced ? 0 : 26, ease: 'none', repeat: -1, paused: reduced });
   }
@@ -475,7 +476,7 @@
     var cap = (SLOTS.captions || {})[k] || '';
     return '<button type="button" class="gallery__item" data-i="' + i + '" aria-label="Open photo: ' + cap + '"><img alt="' + cap + '" data-sizes="(max-width: 767px) 80vw, 36vw"><span class="gallery__cap"><b>' + String(i + 1).padStart(2, '0') + '</b>' + cap + '</span></button>';
   }).join('');
-  $$('.gallery__item', track).forEach(function (b, i) { prepReveal(b, gKeys[i], false, 1200); });
+  $$('.gallery__item', track).forEach(function (b, i) { prepReveal(b, gKeys[i], false, 1000); });
   /* warm the cache for the gallery as soon as the page is idle */
   setTimeout(function () { gKeys.forEach(function (k) { var im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = window.MOS_IMG(IMGS[k][0], 1200); }); }, 2500);
   if (finePointer && !reduced) {

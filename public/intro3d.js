@@ -89,13 +89,24 @@ function run() {
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     baseDist = Math.max((H / 2) / t, (W / 2) / (t * camera.aspect)) * 1.08;
     camera.updateProjectionMatrix();
+    placeLogo(w, h);
+  }
+  function placeLogo(w, h) {
+    const cam = camera.clone();
+    cam.position.set(0, CY + 0.05, baseDist * 0.78); cam.lookAt(0, CY, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    const p1 = new THREE.Vector3(-1.26, 0.05, 0).project(cam), p2 = new THREE.Vector3(1.26, 2.8, 0).project(cam);
+    const L = (p1.x + 1) / 2 * w, R2 = (p2.x + 1) / 2 * w, T = (1 - p2.y) / 2 * h, B = (1 - p1.y) / 2 * h;
+    const ow = R2 - L, oh = B - T;
+    const fs = Math.max(18, Math.min(ow * 0.145, oh * 0.16, 64));
+    Object.assign(logo.style, { position: 'absolute', left: L + 'px', top: T + 'px', width: ow + 'px', height: oh + 'px', justifyContent: 'center' });
+    logo.style.setProperty('--fs', fs + 'px');
   }
   fit();
   onResize = () => { fit(); };
   addEventListener('resize', onResize);
 
-  scene.add(new THREE.HemisphereLight(0xbfd6cc, 0x2a1e0e, 1.1));
-  const spot = new THREE.SpotLight(0xfff0d8, 40, 14, 0.5, 0.6, 1.4); spot.position.set(0, 5.5, 4); spot.target.position.set(0, 1.2, 0); scene.add(spot, spot.target);
+  scene.add(new THREE.HemisphereLight(0xbfd6cc, 0x2a1e0e, 0.7));
+  const spot = new THREE.SpotLight(0xfff0d8, 55, 12, 0.32, 0.7, 1.4); spot.position.set(2.4, 4.2, 4); spot.target.position.set(1.62, 1.35, 0); scene.add(spot, spot.target);
   const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(3, 5, 6); scene.add(key);
   const inside = new THREE.PointLight(0xffd59a, 0, 12, 1.6); inside.position.set(0, 1.4, -1.2); scene.add(inside);
 
@@ -114,8 +125,9 @@ function run() {
   glow.position.set(0, 1.4, -0.4); glow.scale.set(5, 5, 1); scene.add(glow);
 
   /* frame */
-  const metal = new THREE.MeshStandardMaterial({ color: 0x2b2b28, roughness: 0.35, metalness: 0.8 });
-  const brass = new THREE.MeshStandardMaterial({ color: 0xc9952f, roughness: 0.3, metalness: 1 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0x2b2b28, roughness: 0.35, metalness: 0.8, transparent: true, opacity: 0 });
+  const cardEdge = new THREE.MeshStandardMaterial({ color: 0x2b2b28, roughness: 0.35, metalness: 0.8 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xc9952f, roughness: 0.3, metalness: 1, transparent: true, opacity: 0 });
   const postGeo = new THREE.BoxGeometry(0.12, 2.86, 0.16);
   [-1.32, 1.32].forEach(x => { const p = new THREE.Mesh(postGeo, metal); p.position.set(x, 1.43, 0); scene.add(p); });
   const header = new THREE.Mesh(new THREE.BoxGeometry(2.76, 0.12, 0.16), metal); header.position.set(0, 2.86, 0); scene.add(header);
@@ -124,13 +136,18 @@ function run() {
   const glass = small
     ? new THREE.MeshStandardMaterial({ color: 0xbfe0d6, transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0.2 })
     : new THREE.MeshPhysicalMaterial({ color: 0xd9efe8, transmission: 0.92, roughness: 0.06, thickness: 0.04, ior: 1.5, metalness: 0, transparent: true, opacity: 0.95 });
+  const frostMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0, roughness: 0.9 });
+  const doorFade = [[metal, 1], [brass, 1], [frostMat, 0.35], [glass, glass.opacity]];
+  glass.transparent = true; glass.opacity = 0;
+  const fade = { v: 0 };
+  const setFade = () => doorFade.forEach(([m, o]) => { m.opacity = o * fade.v; });
   const doors = [-1, 1].map(s => {
     const g = new THREE.Group();
     const pane = new THREE.Mesh(new THREE.BoxGeometry(1.25, 2.7, 0.03), glass); g.add(pane);
     const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.1, 12), brass); bar.position.set(-s * 0.5, 0, 0.06); g.add(bar);
     const strip = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.06, 0.035), metal); strip.position.y = 1.32; g.add(strip);
     const strip2 = strip.clone(); strip2.position.y = -1.32; g.add(strip2);
-    const frost = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.18, 0.034), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, roughness: 0.9 }));
+    const frost = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.18, 0.034), frostMat);
     frost.position.y = 0.05; g.add(frost);
     g.position.set(s * 0.64, 1.4, 0.02);
     scene.add(g); return g;
@@ -144,7 +161,7 @@ function run() {
 
   /* key card */
   const cardTex = cardTexture();
-  const cardMat = [metal, metal, metal, metal, new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.4, metalness: 0.1 }), new THREE.MeshStandardMaterial({ color: 0x0d2e24 })];
+  const cardMat = [cardEdge, cardEdge, cardEdge, cardEdge, new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.4, metalness: 0.1 }), new THREE.MeshStandardMaterial({ color: 0x0d2e24 })];
   const card = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.34, 0.012), cardMat);
   card.position.set(2.6, 0.2, 1.6); card.rotation.set(-0.4, -0.7, 0.3); scene.add(card);
 
@@ -161,18 +178,20 @@ function run() {
   camera.lookAt(0, CY, 0);
 
   tl = gsap.timeline({ onComplete: () => finish(false) });
-  tl.to(card.position, { x: 1.62, y: 1.35, z: 0.24, duration: 0.85, ease: 'power3.out' }, 0)
-    .to(card.rotation, { x: 0, y: 0, z: 0, duration: 0.85, ease: 'power3.out' }, 0)
-    .to(card.position, { z: 0.17, duration: 0.1, ease: 'power1.in', yoyo: true, repeat: 1 }, 0.86)
-    .add(() => { ledMat.emissive.set(0x2ecc71); }, 0.95)
-    .to(card.position, { x: 2.4, y: 0.4, z: 1.2, duration: 0.6, ease: 'power2.in' }, 1.15)
-    .to(card.material[4], { opacity: 0, duration: 0.3 }, 1.45)
-    .to(doors[0].position, { x: -1.92, duration: 1.0, ease: 'power3.inOut' }, 1.05)
-    .to(doors[1].position, { x: 1.92, duration: 1.0, ease: 'power3.inOut' }, 1.05)
-    .to(state, { glow: 1, duration: 1.0, ease: 'power2.out' }, 1.15)
-    .to(state, { dolly: 1, duration: 1.6, ease: 'power2.inOut' }, 1.3)
-    .to(dust.material, { opacity: 0.8, duration: 0.8 }, 1.4)
-    .to(logo, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.95)
+  const green = () => ledMat.emissive.set(0x2ecc71), off = () => ledMat.emissive.set(0x0a2a14);
+  tl.to(card.position, { x: 1.62, y: 1.35, z: 0.24, duration: 0.9, ease: 'power3.out' }, 0)
+    .to(card.rotation, { x: 0, y: 0, z: 0, duration: 0.9, ease: 'power3.out' }, 0)
+    .to(fade, { v: 1, duration: 0.55, ease: 'power2.out', onUpdate: setFade }, 0.8)
+    .to(card.position, { z: 0.17, duration: 0.1, ease: 'power1.in', yoyo: true, repeat: 1 }, 1.2)
+    .add(green, 1.3).add(off, 1.42).add(green, 1.54)
+    .to(card.position, { x: 2.4, y: 0.4, z: 1.2, duration: 0.5, ease: 'power2.in' }, 1.65)
+    .to(card.material[4], { opacity: 0, duration: 0.3 }, 1.85)
+    .to(doors[0].position, { x: -1.92, duration: 1.0, ease: 'power3.inOut' }, 1.7)
+    .to(doors[1].position, { x: 1.92, duration: 1.0, ease: 'power3.inOut' }, 1.7)
+    .to(state, { glow: 1, duration: 1.0, ease: 'power2.out' }, 1.8)
+    .to(state, { dolly: 1, duration: 1.4, ease: 'power2.inOut' }, 1.85)
+    .to(dust.material, { opacity: 0.8, duration: 0.8 }, 1.9)
+    .to(logo, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 2.55)
     .to({}, { duration: 0.35 });
   card.material[4].transparent = true;
 
