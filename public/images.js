@@ -36,6 +36,8 @@
              booths: 'teamLaptops', pantry: 'cafe', lounge: 'lounge', terrace: 'teamTable' },
     centres: { cohabitat: ['officeBright', 'team', 'lounge'], alpha: ['officePlants', 'boardroom', 'cowork'], magnum: ['windows', 'teamMeet', 'desks'] },
     studioAfter: 'officeBright',
+    grow: 'workspace',
+    day: ['desks', 'meetingRoom', 'cafe', 'windows'],
     gallery: ['officePlants', 'team', 'meetingRoom', 'lounge', 'teamTable', 'desks', 'windows', 'teamMeet', 'cowork'],
     captions: { officePlants: 'Open floor', team: 'Team days', meetingRoom: 'Meeting room', lounge: 'Lounge', teamTable: 'Huddles',
                 desks: 'Dedicated desks', windows: 'Daylight', teamMeet: 'Reviews', cowork: 'Hot desks' }
