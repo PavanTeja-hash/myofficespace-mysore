@@ -255,7 +255,19 @@ function build() {
     putL('seat', 0, 0.46, 0, x, z, ry); putL('back', 0, 0.76, -0.22, x, z, ry);
     putL('stem', 0, 0.23, 0, x, z, ry); putL('base', 0, 0.02, 0, x, z, ry);
   }
+  part('kbd', new RoundedBoxGeometry(0.44, 0.018, 0.14, 2, 0.006), M.white);
+  part('mug', new THREE.CylinderGeometry(0.04, 0.035, 0.1, 16), M.white);
+  part('lapBase', new RoundedBoxGeometry(0.34, 0.016, 0.24, 2, 0.006), M.black);
+  part('lapLid', new RoundedBoxGeometry(0.34, 0.24, 0.01, 2, 0.004), M.monitor);
+  function putLE(n, ox, oy, oz, cx, cz, ry, rx) {
+    const c = Math.cos(ry), s = Math.sin(ry);
+    putE(n, cx + ox * c + oz * s, oy, cz - ox * s + oz * c, rx, ry, 0);
+  }
+  let deskN = 0;
   function desk(x, z, ry, mon) {
+    deskN++;
+    if (mon) { putL('kbd', 0, 0.775, 0.08, x, z, ry); if (deskN % 2) putL('mug', 0.5, 0.815, 0.1, x, z, ry); }
+    else if (deskN % 3 !== 0) { putL('lapBase', 0, 0.775, 0.08, x, z, ry); putLE('lapLid', 0, 0.89, -0.04, x, z, ry, -0.32); if (deskN % 2) putL('mug', 0.45, 0.815, 0.05, x, z, ry); }
     putL('deskTop', 0, 0.74, 0, x, z, ry);
     putL('deskLeg', -0.66, 0.37, 0, x, z, ry); putL('deskLeg', 0.66, 0.37, 0, x, z, ry);
     if (mon) { putL('monitor', 0, 1.05, -0.22, x, z, ry); putL('mStand', 0, 0.86, -0.25, x, z, ry); }
@@ -279,9 +291,44 @@ function build() {
   box(32, 2.8, 0.25, M.wall, 0, 1.4, -10.1);
   box(0.25, 2.8, 20.4, M.wall, -16.1, 1.4, 0);
   box(4, 2.8, 0.06, M.wallAccent, -12, 1.4, -9.95, 0, false);
-  box(32, 0.45, 0.25, M.wall, 0, 0.22, 10.1);
-  box(0.25, 0.45, 6, M.wall, 16.1, 0.22, -7);
-  box(0.25, 0.45, 6.6, M.wall, 16.1, 0.22, 6.8);
+  /* glass facade: low sill, floor-to-ceiling glazing, black mullions every 1.6 m, header beam */
+  function facade(axis, fixed, from, to, gaps = []) {
+    const segs = []; let cur = from;
+    gaps.forEach(([a, b]) => { if (a > cur) segs.push([cur, a]); cur = b; });
+    if (to > cur) segs.push([cur, to]);
+    segs.forEach(([a, b]) => {
+      const len = b - a, mid = (a + b) / 2;
+      const along = (w, h, d, mat, y, c = mid) => axis === 'x' ? box(w, h, d, mat, c, y, fixed, 0, false) : box(d, h, w, mat, fixed, y, c, 0, false);
+      along(len, 0.35, 0.28, M.wall, 0.175);
+      const g = axis === 'x' ? add(new THREE.BoxGeometry(len, 2.3, 0.03), glass, mid, 1.5, fixed, 0, false) : add(new THREE.BoxGeometry(0.03, 2.3, len), glass, fixed, 1.5, mid, 0, false);
+      g.renderOrder = 2;
+      along(len, 0.16, 0.3, M.black, 2.72);
+      along(len, 0.05, 0.12, M.black, 0.37);
+      const n = Math.max(1, Math.round(len / 1.6));
+      for (let i = 0; i <= n; i++) {
+        const c = a + (len * i) / n;
+        if (axis === 'x') put('mullion', c, 1.5, fixed); else put('mullion', fixed, 1.5, c);
+      }
+    });
+  }
+  part('mullion', new RoundedBoxGeometry(0.07, 2.36, 0.12, 2, 0.015), M.black);
+  facade('x', 10.1, -16.2, 16.2);
+  facade('z', 16.1, -10.2, 10.2, [[-3.15, -1.95]]);
+  /* terrace door frame in the right facade */
+  box(0.3, 2.8, 0.08, M.black, 16.1, 1.4, -3.15, 0, false); box(0.3, 2.8, 0.08, M.black, 16.1, 1.4, -1.95, 0, false);
+  box(0.3, 0.12, 1.3, M.black, 16.1, 2.74, -2.55, 0, false);
+  { const dp = add(new THREE.BoxGeometry(0.03, 2.5, 1.1), glass, 16.45, 1.27, -2.2, -0.9, false); dp.renderOrder = 2; }
+  /* structural columns and pilasters */
+  const conc = new THREE.MeshStandardMaterial({ map: concreteTex, color: 0xdcd6cb, roughness: 0.75 });
+  [[-8, 9.75], [0, 9.75], [8, 9.75], [15.75, -6.5], [15.75, 6.2], [-15.75, -6], [-15.75, 2.4]].forEach(([x, z]) => box(0.42, 2.8, 0.42, conc, x, 1.4, z));
+  /* outdoor ground: paving, lawn strip and trees along the front */
+  const paveTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#b9b2a6'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,84,74,.35)'; g.lineWidth = 3; for (let i = 0; i <= w; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } }, [14, 12]);
+  const ground = add(new THREE.PlaneGeometry(110, 90), new THREE.MeshStandardMaterial({ map: paveTex, roughness: 0.95 }), 4, -0.21, 4, 0, false);
+  ground.rotation.x = -Math.PI / 2;
+  add(new RoundedBoxGeometry(34, 0.12, 2.2, 2, 0.04), new THREE.MeshStandardMaterial({ color: 0x5f8f4e, roughness: 1 }), 0, -0.15, 12.9, 0, false);
+  part('trunk', new THREE.CylinderGeometry(0.09, 0.13, 1.6, 12), new THREE.MeshStandardMaterial({ color: 0x5a4030, roughness: 0.9 }));
+  part('crown', new THREE.IcosahedronGeometry(1, 3), M.leafDark);
+  [-14, -7, 7, 14].forEach(x => { put('trunk', x, 0.45, 13.0, 0, 0.8, 0.6, 0.8); put('crown', x, 1.35, 13.0, rnd() * 3, 0.62, 0.55, 0.62); put('crown', x + 0.25, 1.65, 12.85, 0, 0.42, 0.38, 0.42); });
   const sign = add(new THREE.PlaneGeometry(3, 0.94), M.sign, -15.95, 1.9, 6.4, Math.PI / 2, false);
 
   /* reception */
@@ -440,6 +487,29 @@ function build() {
   });
   box(32, 0.1, 0.03, M.black, 0, 0.05, -9.96, 0, false);
   box(0.03, 0.1, 20, M.black, -15.96, 0.05, 0, 0, false);
+
+  {
+    const bookGeo = new RoundedBoxGeometry(1, 1, 1, 1, 0.08);
+    const cols = [0x123d30, 0xc9952f, 0xb8643c, 0xe8e2d6, 0x46504a, 0x1b5a46, 0x8c5a3c];
+    const mats = [];
+    [0.52, 1.12, 1.72].forEach(y => {
+      let x = -13.6;
+      while (x < -10.5) {
+        const w = 0.04 + rnd() * 0.05, hgt = 0.24 + rnd() * 0.14;
+        if (rnd() > 0.12) mats.push([x + w / 2, y + hgt / 2 + 0.02, -9.68, w, hgt]);
+        x += w + 0.005 + (rnd() > 0.9 ? 0.25 : 0);
+      }
+    });
+    const books = new THREE.InstancedMesh(bookGeo, new THREE.MeshStandardMaterial({ roughness: 0.7 }), mats.length);
+    mats.forEach(([x, y, z, w, hgt], i) => {
+      books.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion(), new THREE.Vector3(w, hgt, 0.22)));
+      books.setColorAt(i, new THREE.Color(cols[Math.floor(rnd() * cols.length)]));
+    });
+    books.castShadow = true; scene.add(books);
+  }
+  box(0.06, 0.9, 1.6, M.black, -15.9, 1.55, -3.4, 0, false);
+  add(new THREE.PlaneGeometry(1.5, 0.82), M.screen, -15.86, 1.55, -3.4, Math.PI / 2, false);
+  box(0.36, 1.05, 0.36, M.white, 9.0, 0.52, 5.0); box(0.26, 0.32, 0.26, new THREE.MeshStandardMaterial({ color: 0x9fc9e8, transparent: true, opacity: 0.6, roughness: 0.1 }), 9.0, 1.2, 5.0);
 
   /* build instanced meshes */
   Object.values(P).forEach(p => {
