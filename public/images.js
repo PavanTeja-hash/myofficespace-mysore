@@ -22,7 +22,12 @@
     teamTable:     [px('3184418'), us('1519389950473-47ba0277781c')],
     teamMeet:      [px('3183150'), us('1556761175-5973dc0f32e7')],
     teamLaptops:   [us('1522071820081-009f0129c71c'), px('3184292')],
-    cafe:          [us('1554118811-1e0d58224f24'), px('1307698')]
+    cafe:          [us('1554118811-1e0d58224f24'), px('1307698')],
+    freelance:     [us('1559136555-9303baea8ebd'), px('1181406')],
+    startup:       [px('3184339'), us('1522071820081-009f0129c71c')],
+    growing:       [px('3182812'), px('3184465')],
+    enterprise:    [us('1542744173-8e7e53415bb0'), us('1517502884422-41eaead166d4')],
+    fitout:        [us('1497366811353-6870744d04b2'), us('1497366216548-37526070297c')]
   };
   window.MOS_IMG = function (url, w) { return url.replace('{w}', w || 2400); };
   window.MOS_SLOTS = {

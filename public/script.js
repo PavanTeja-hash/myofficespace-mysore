@@ -476,7 +476,7 @@
     var cap = (SLOTS.captions || {})[k] || '';
     return '<button type="button" class="gallery__item" data-i="' + i + '" aria-label="Open photo: ' + cap + '"><img alt="' + cap + '" data-sizes="(max-width: 767px) 80vw, 36vw"><span class="gallery__cap"><b>' + String(i + 1).padStart(2, '0') + '</b>' + cap + '</span></button>';
   }).join('');
-  $$('.gallery__item', track).forEach(function (b, i) { prepReveal(b, gKeys[i], false, 1000); });
+  $$('.gallery__item', track).forEach(function (b, i) { var gi = b.querySelector('img'); gi.loading = 'eager'; gsap.set(gi, { opacity: 0 }); setImg(gi, gKeys[i], 1000); whenReady(gi).then(function () { gsap.to(gi, { opacity: 1, duration: 0.6, overwrite: true }); }); });
   /* warm the cache for the gallery as soon as the page is idle */
   setTimeout(function () { gKeys.forEach(function (k) { var im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = window.MOS_IMG(IMGS[k][0], 1200); }); }, 2500);
   if (finePointer && !reduced) {
@@ -568,6 +568,46 @@
     openWA('Hi MyOfficeSpace, I would like to book a tour.\nName: ' + name +
       (form.company.value.trim() ? '\nCompany: ' + form.company.value.trim() : '') +
       '\nTeam size: ' + form.team.value + '\nCentre: ' + form.centre.value + '\nDate: ' + nice + '\nPhone: ' + phone);
+  });
+
+
+  /* ---------- solutions: hover or tap a row, the photo crossfades ---------- */
+  var SOL_IMG = ['freelance', 'startup', 'growing', 'enterprise', 'fitout'];
+  var solMedia = $('#solMedia'), solBtns = $$('#solList button'), solImgs = [];
+  SOL_IMG.forEach(function (k, i) {
+    var im = document.createElement('img'); im.alt = ''; im.loading = 'eager';
+    im.dataset.sizes = '(max-width: 900px) 92vw, 50vw';
+    setImg(im, k, 1600); gsap.set(im, { opacity: i ? 0 : 1 });
+    solMedia.appendChild(im); solImgs.push(im);
+  });
+  var solCur = 0;
+  function solShow(i) {
+    if (i === solCur) return; solCur = i;
+    solBtns.forEach(function (b, j) { var on = j === i; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    solImgs.forEach(function (im, j) {
+      gsap.to(im, { opacity: j === i ? 1 : 0, scale: j === i ? 1 : 1.04, duration: 0.6, ease: 'power2.out', overwrite: true });
+    });
+  }
+  solBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { solShow(i); });
+    if (finePointer) b.addEventListener('mouseenter', function () { solShow(i); });
+  });
+
+  /* ---------- ticker ---------- */
+  if (!reduced) gsap.to('#ticker', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+
+  /* ---------- why cards + compare rows ---------- */
+  if (!reduced) {
+    gsap.from('.why__card', { y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.why__cards', start: 'top 85%', once: true } });
+    gsap.from('.cmp__row', { x: -24, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: '.cmp__table', start: 'top 85%', once: true } });
+    gsap.from('.how__steps li', { y: 30, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.how__steps', start: 'top 85%', once: true } });
+  }
+  /* FAQ: only one open at a time, refresh pins after height changes */
+  $$('.faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) $$('.faq details').forEach(function (o) { if (o !== d) o.open = false; });
+      softRefresh();
+    });
   });
 
   /* ---------- section reveals + active nav ---------- */
