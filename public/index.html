@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyOfficeSpace | Coworking, Managed Offices and Office Interiors in Mysuru</title>
+<meta name="description" content="Coworking desks, private cabins, managed offices and turnkey office interiors across Mysuru. Centres in Jayalakshmipuram, Vijayanagar and Kuvempu Nagara.">
+<meta name="theme-color" content="#123d30">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-intro">
+
+<!-- 1. INTRO OVERLAY -->
+<div id="intro" class="intro" aria-hidden="true">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro__logo">
+    <span class="intro__mark"><svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 28V12l8 9 8-9v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+    <span class="intro__word">MyOffice<em>Space</em></span>
+    <span class="intro__city">Mysuru</span>
+  </div>
+  <button type="button" class="intro__skip" id="introSkip">Skip</button>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a href="#top" class="brand" data-jump aria-label="MyOfficeSpace home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 28V12l8 9 8-9v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <span>MyOffice<em>Space</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#space" data-jump>The space</a>
+      <a href="#plans" data-jump>Plans</a>
+      <a href="#centres" data-jump>Centres</a>
+      <a href="#amenities" data-jump>Amenities</a>
+      <a href="#studio" data-jump>Fit-outs</a>
+      <a href="#gallery" data-jump>Gallery</a>
+    </nav>
+    <a href="#tour" class="btn btn--gold nav__cta" data-jump>Book a tour</a>
+    <button type="button" class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#space" data-jump>The space</a>
+    <a href="#plans" data-jump>Plans</a>
+    <a href="#centres" data-jump>Centres</a>
+    <a href="#amenities" data-jump>Amenities</a>
+    <a href="#studio" data-jump>Fit-outs</a>
+    <a href="#gallery" data-jump>Gallery</a>
+    <a href="#tour" data-jump class="btn btn--gold">Book a tour</a>
+  </nav>
+  <p class="drawer__meta">Mon to Sat, 9:30 am to 8:30 pm</p>
+</div>
+
+<main>
+<!-- 2. HERO -->
+<section class="hero" id="top" data-section>
+  <div class="hero__media" id="heroMedia"></div>
+  <div class="hero__shade"></div>
+  <div class="hero__content wrap">
+    <p class="eyebrow eyebrow--light">Coworking · Managed offices · Interiors</p>
+    <h1 class="hero__title">
+      <span class="mask"><span class="line">Work where</span></span>
+      <span class="mask"><span class="line"><em>Mysuru</em> works.</span></span>
+    </h1>
+    <p class="hero__lede">Desks, cabins and managed offices across Mysuru.</p>
+    <div class="hero__actions">
+      <a href="#tour" class="btn btn--gold btn--lg" data-jump>Book a tour</a>
+    </div>
+    <div class="chips" role="tablist" aria-label="Choose a centre">
+      <button type="button" class="chip is-on" data-hero-centre="cohabitat" role="tab" aria-selected="true">Jayalakshmipuram</button>
+      <button type="button" class="chip" data-hero-centre="alpha" role="tab" aria-selected="false">Vijayanagar</button>
+      <button type="button" class="chip" data-hero-centre="magnum" role="tab" aria-selected="false">Kuvempu Nagara</button>
+    </div>
+    <p class="hero__centre" id="heroCentre" aria-live="polite">2nd Floor, BM Habitat Mall, Gokulam Main Road</p>
+  </div>
+</section>
+
+<!-- strip -->
+<div class="facts">
+  <div class="facts__in wrap">
+    <div><strong>3</strong><span>centres in Mysuru</span></div>
+    <div><strong>10+</strong><span>years in office interiors</span></div>
+    <div><strong>₹900</strong><span>day pass, from</span></div>
+    <div><strong>4.8</strong><span>on myHQ, 111 brand reviews <a href="https://myhq.in/dedicated/coworking-space/myofficespace-jayalakshmipuram" target="_blank" rel="noopener">source</a></span></div>
+  </div>
+</div>
+
+<!-- 3. 3D BUILDING -->
+<section class="space" id="space" data-section>
+  <div class="space__pin" id="spacePin">
+    <canvas id="spaceCanvas" aria-label="Illustrative 3D layout of a coworking floor"></canvas>
+    <div class="space__hotspots" id="hotspots"></div>
+    <div class="space__head">
+      <p class="eyebrow">A walk through the floor</p>
+      <h2 class="h2">One floor, <em>every way</em> to work.</h2>
+      <p class="space__note">Illustrative layout, not to scale.</p>
+    </div>
+    <div class="space__zones" id="zoneList" aria-label="Jump to a zone"></div>
+    <div class="space__progress"><span id="spaceBar"></span></div>
+    <div class="card-zone" id="zoneCard" role="dialog" aria-modal="false" aria-labelledby="zoneCardTitle" hidden>
+      <button type="button" class="card-zone__x" id="zoneCardClose" aria-label="Close">×</button>
+      <div class="card-zone__img"><img alt="" id="zoneCardImg" referrerpolicy="no-referrer"></div>
+      <div class="card-zone__body">
+        <h3 id="zoneCardTitle"></h3>
+        <p id="zoneCardText"></p>
+      </div>
+    </div>
+    <div class="space__fallback" id="spaceFallback" hidden>
+      <p>3D preview is unavailable on this device. Explore the zones below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PLANS -->
+<section class="plans" id="plans" data-section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Plans</p>
+      <h2 class="h2">Pick a seat. <em>Scale</em> when you grow.</h2>
+      <p class="sec-head__aside">Starting rates. Final quote on visit.</p>
+    </div>
+    <div class="plan-grid" id="planGrid">
+      <article class="plan" data-plan="day" tabindex="0">
+        <p class="plan__tag">Drop in</p>
+        <h3>Day Pass</h3>
+        <p class="plan__price">₹900 <small>from, per day</small></p>
+        <ul><li>Any open desk</li><li>Wi-Fi, tea and coffee</li></ul>
+        <button type="button" class="plan__pick" data-pick="day">Estimate</button>
+      </article>
+      <article class="plan" data-plan="hot" tabindex="0">
+        <p class="plan__tag">Flexible</p>
+        <h3>Hot Desk</h3>
+        <p class="plan__price">Ask for quote</p>
+        <ul><li>Any free desk, monthly</li><li>Meeting room access</li></ul>
+        <button type="button" class="plan__pick" data-pick="hot">Estimate</button>
+      </article>
+      <article class="plan plan--feature" data-plan="dedicated" tabindex="0">
+        <p class="plan__tag">Most chosen</p>
+        <h3>Dedicated Desk</h3>
+        <p class="plan__price">₹5,000 <small>from, per seat per month</small></p>
+        <ul><li>Your own desk, every day</li><li>Storage and secured access</li></ul>
+        <button type="button" class="plan__pick" data-pick="dedicated">Estimate</button>
+      </article>
+      <article class="plan" data-plan="cabin" tabindex="0">
+        <p class="plan__tag">Teams</p>
+        <h3>Private Cabin</h3>
+        <p class="plan__price">Ask for quote</p>
+        <ul><li>Lockable glass cabin</li><li>Sized for your team</li></ul>
+        <button type="button" class="plan__pick" data-pick="cabin">Estimate</button>
+      </article>
+      <article class="plan" data-plan="managed" tabindex="0">
+        <p class="plan__tag">Your brand</p>
+        <h3>Managed Office</h3>
+        <p class="plan__price">Ask for quote</p>
+        <ul><li>Designed and fitted for you</li><li>We run facilities</li></ul>
+        <button type="button" class="plan__pick" data-pick="managed">Estimate</button>
+      </article>
+    </div>
+
+    <form class="est" id="estimator" novalidate>
+      <div class="est__fields">
+        <label class="field"><span>Plan</span>
+          <select id="estPlan">
+            <option value="day">Day Pass</option>
+            <option value="hot">Hot Desk</option>
+            <option value="dedicated" selected>Dedicated Desk</option>
+            <option value="cabin">Private Cabin</option>
+            <option value="managed">Managed Office</option>
+          </select>
+        </label>
+        <div class="field"><span>Seats</span>
+          <div class="stepper">
+            <button type="button" id="seatMinus" aria-label="Fewer seats">−</button>
+            <input id="estSeats" type="number" inputmode="numeric" min="1" max="200" value="4" aria-label="Seats">
+            <button type="button" id="seatPlus" aria-label="More seats">+</button>
+          </div>
+        </div>
+        <label class="field" id="estDaysWrap"><span>Days a month</span>
+          <input id="estDays" type="range" min="1" max="26" value="12">
+          <output id="estDaysOut">12 days</output>
+        </label>
+      </div>
+      <div class="est__result">
+        <p class="est__label">Monthly estimate</p>
+        <p class="est__value" id="estValue">₹20,000</p>
+        <p class="est__hint" id="estHint">Starting rate, before taxes. Final quote on visit.</p>
+        <button type="submit" class="btn btn--green">Send estimate on WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 5. CENTRES -->
+<section class="centres" id="centres" data-section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Centres</p>
+      <h2 class="h2">Three addresses, <em>one</em> membership feel.</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Centres">
+      <button type="button" class="tab is-on" role="tab" aria-selected="true" data-centre="cohabitat">Cohabitat, Jayalakshmipuram</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-centre="alpha">Alpha, Vijayanagar</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-centre="magnum">Magnum, Kuvempu Nagara</button>
+    </div>
+    <div class="centre" id="centrePanel">
+      <div class="centre__stack" id="centreStack"></div>
+      <div class="centre__info">
+        <h3 id="centreName"></h3>
+        <p class="centre__addr" id="centreAddr"></p>
+        <dl class="centre__dl">
+          <div><dt>Hours</dt><dd>Mon to Sat, 9:30 am to 8:30 pm. Sunday closed.</dd></div>
+          <div><dt>Desks from</dt><dd id="centrePrice"></dd></div>
+        </dl>
+        <div class="centre__map"><iframe id="centreMap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="btn btn--line" id="centreDir" target="_blank" rel="noopener" href="#">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. AMENITIES -->
+<section class="amen" id="amenities" data-section>
+  <div class="wrap">
+    <div class="sec-head sec-head--light">
+      <p class="eyebrow eyebrow--light">Amenities</p>
+      <h2 class="h2">Everything on, <em>before</em> you arrive.</h2>
+    </div>
+    <ul class="amen__grid" id="amenGrid"></ul>
+    <p class="amen__note">Parking and phone booths are limited and subject to availability at each centre.</p>
+  </div>
+</section>
+
+<!-- 7. FIT-OUT STUDIO -->
+<section class="studio" id="studio" data-section>
+  <div class="wrap studio__grid">
+    <div class="studio__copy">
+      <p class="eyebrow">Fit-out studio</p>
+      <h2 class="h2">From bare shell to <em>first day</em>.</h2>
+      <p>Turnkey offices by the team that builds our centres. 10+ years of interiors in Mysuru.</p>
+      <ol class="steps">
+        <li><b>01</b><div><h4>Brief</h4></div></li>
+        <li><b>02</b><div><h4>Design</h4></div></li>
+        <li><b>03</b><div><h4>Build</h4></div></li>
+        <li><b>04</b><div><h4>Move in</h4></div></li>
+      </ol>
+      <a href="#tour" class="btn btn--line" data-jump data-tour-plan="managed">Discuss a fit-out</a>
+    </div>
+    <div class="ba" id="ba" aria-label="Before and after comparison">
+      <div class="ba__after"><img alt="Finished office interior" data-img-slot="studioAfter" loading="lazy" referrerpolicy="no-referrer"></div>
+      <div class="ba__before" id="baBefore">
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#9fb8c9" stroke-opacity=".35"/></pattern></defs>
+          <rect width="800" height="600" fill="#1d3442"/><rect width="800" height="600" fill="url(#g)"/>
+          <g fill="none" stroke="#e8f1f7" stroke-width="3"><path d="M60 60H740V540H60Z"/><path d="M60 300H260V540M260 360H330M420 60V220H740M540 220V60"/></g>
+          <g fill="none" stroke="#e8f1f7" stroke-width="1.5" stroke-dasharray="6 6"><rect x="300" y="380" width="380" height="120"/><circle cx="160" cy="180" r="60"/><rect x="460" y="100" width="240" height="90"/></g>
+          <g font-family="monospace" font-size="16" fill="#e8f1f7"><text x="80" y="330">CABIN 01</text><text x="440" y="90">MEETING</text><text x="320" y="370">OPEN DESKS 24</text><text x="110" y="270">LOUNGE</text></g>
+        </svg>
+        <span class="ba__tag">Design</span>
+      </div>
+      <span class="ba__tag ba__tag--r">Built</span>
+      <div class="ba__handle" id="baHandle" role="slider" tabindex="0" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. GALLERY -->
+<section class="gallery" id="gallery" data-section>
+  <div class="gallery__pin" id="galleryPin">
+    <div class="gallery__head wrap">
+      <p class="eyebrow eyebrow--light">Gallery</p>
+      <h2 class="h2">Inside the <em>centres</em>.</h2>
+    </div>
+    <div class="gallery__track" id="galleryTrack"></div>
+  </div>
+</section>
+
+<!-- 9. BOOK A TOUR -->
+<section class="tour" id="tour" data-section>
+  <div class="wrap tour__grid">
+    <div class="tour__copy">
+      <p class="eyebrow">Book a tour</p>
+      <h2 class="h2">Your visitor pass, <em>ready</em> at the desk.</h2>
+      <p>Fill the pass, send it on WhatsApp.</p>
+      <p class="tour__alt">Prefer a call? <a href="tel:+919000000000">090000 00000</a></p>
+    </div>
+    <form class="pass" id="tourForm" novalidate>
+      <div class="pass__top">
+        <span class="pass__brand">MyOffice<em>Space</em></span>
+        <span class="pass__kind">Visitor pass</span>
+      </div>
+      <div class="pass__hole" aria-hidden="true"></div>
+      <div class="pass__grid">
+        <label class="field"><span>Name</span><input name="name" required autocomplete="name" maxlength="60"></label>
+        <label class="field"><span>Company</span><input name="company" autocomplete="organization" maxlength="60"></label>
+        <label class="field"><span>Team size</span>
+          <select name="team" required><option value="">Choose</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>16 to 50</option><option>50+</option></select></label>
+        <label class="field"><span>Centre</span>
+          <select name="centre" required><option value="">Choose</option><option>Cohabitat, Jayalakshmipuram</option><option>Alpha, Vijayanagar</option><option>Magnum, Kuvempu Nagara</option></select></label>
+        <label class="field"><span>Preferred date</span><input name="date" type="date" required></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10 digit mobile" maxlength="16"></label>
+      </div>
+      <p class="pass__err" id="tourErr" role="alert"></p>
+      <div class="pass__foot">
+        <div class="pass__code" aria-hidden="true"></div>
+        <button type="submit" class="btn btn--gold">Send on WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 10. FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__word" aria-hidden="true">MyOffice<em>Space</em></p>
+    <div class="foot__grid">
+      <div><h4>Centres</h4>
+        <p>Cohabitat: 2nd Floor, BM Habitat Mall, Gokulam Main Rd, Jayalakshmipuram, Mysuru 570012</p>
+        <p>Alpha: Plot 1348, General Thimmaiah Rd, Vijayanagar 1st Stage, Mysuru 570017</p>
+        <p>Magnum: No 1264, Anandam, 2nd Floor, Gaganachumbi Double Rd, Kuvempu Nagara, Mysuru 570023</p>
+      </div>
+      <div><h4>Hours</h4><p>Mon to Sat<br>9:30 am to 8:30 pm</p><p>Sunday closed</p></div>
+      <div><h4>Contact</h4>
+        <p><a href="tel:+919000000000">090000 00000</a></p>
+        <p><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+        <!-- PLACEHOLDER email: replace hello@myofficespace.in with the real address before launch -->
+        <p><a href="mailto:hello@myofficespace.in">hello@myofficespace.in</a></p>
+      </div>
+      <div><h4>Explore</h4>
+        <p><a href="#plans" data-jump>Plans</a></p><p><a href="#centres" data-jump>Centres</a></p><p><a href="#studio" data-jump>Fit-outs</a></p><p><a href="#tour" data-jump>Book a tour</a></p>
+      </div>
+    </div>
+    <div class="foot__base"><span>© <span id="yr">2026</span> MyOfficeSpace, Mysuru</span><span>Coworking · Managed offices · Interiors</span></div>
+  </div>
+</footer>
+
+<button type="button" class="totop" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="veil" id="veil"></div>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lb__x" id="lbClose" aria-label="Close">×</button>
+  <button type="button" class="lb__nav lb__prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="" referrerpolicy="no-referrer">
+  <button type="button" class="lb__nav lb__next" id="lbNext" aria-label="Next photo">›</button>
+  <p class="lb__count" id="lbCount"></p>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="images.js"></script>
+<script src="script.js"></script>
+<script type="module" src="intro3d.js"></script>
+<script type="module" src="model3d.js"></script>
+</body>
+</html>
