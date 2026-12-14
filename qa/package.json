@@ -1,0 +1,3 @@
+{ "name": "myofficespace-qa", "private": true, "type": "module",
+  "scripts": { "audit": "node audit.mjs" },
+  "devDependencies": { "@playwright/test": "^1.66.0" } }
