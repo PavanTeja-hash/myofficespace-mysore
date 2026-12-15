@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://myofficespace-mysore.vercel.app/sitemap.xml

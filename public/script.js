@@ -223,13 +223,13 @@
   var CENTRES = {
     cohabitat: { name: 'Cohabitat, Jayalakshmipuram', short: '2nd Floor, BM Habitat Mall, Gokulam Main Road',
       addr: '2nd Floor, BM Habitat Mall, Gokulam Main Rd, 3rd Block, Jayalakshmipuram, Mysuru, Karnataka 570012',
-      price: '₹5,000 per desk per month (quoted on myHQ, negotiable)', q: 'BM Habitat Mall, Gokulam Main Rd, Jayalakshmipuram, Mysuru 570012' },
+      price: '₹5,000 per desk per month (quoted on myHQ, negotiable)', q: 'BM Habitat Mall, Gokulam Main Rd, Jayalakshmipuram, Mysuru 570012', page: 'coworking-jayalakshmipuram' },
     alpha: { name: 'Alpha, Vijayanagar', short: 'Plot 1348, General Thimmaiah Road, opp. Sadhvidya College',
       addr: 'Plot 1348, General Thimmaiah Rd, Vijayanagar 1st Stage, opp. Sadhvidya College, Mysuru, Karnataka 570017',
-      price: '₹5,500 per desk per month (quoted on myHQ, negotiable)', q: '1348 General Thimmaiah Rd, Vijayanagar 1st Stage, Mysuru 570017' },
+      price: '₹5,500 per desk per month (quoted on myHQ, negotiable)', q: '1348 General Thimmaiah Rd, Vijayanagar 1st Stage, Mysuru 570017', page: 'coworking-vijayanagar' },
     magnum: { name: 'Magnum, Kuvempu Nagara', short: 'No 1264, Anandam, Gaganachumbi Double Road',
       addr: 'No 1264, Anandam, 2nd Floor, Gaganachumbi Double Rd, Block K, Kuvempu Nagara, Mysuru, Karnataka 570023',
-      price: '₹6,000 per desk per month (quoted on myHQ, negotiable)', q: '1264 Gaganachumbi Double Rd, Kuvempu Nagara, Mysuru 570023' }
+      price: '₹6,000 per desk per month (quoted on myHQ, negotiable)', q: '1264 Gaganachumbi Double Rd, Kuvempu Nagara, Mysuru 570023', page: 'coworking-kuvempu-nagara' }
   };
   var heroCentreTxt = $('#heroCentre');
   $$('[data-hero-centre]').forEach(function (b) {
@@ -251,6 +251,14 @@
     gsap.to(heroLines, { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.12, overwrite: true });
     gsap.to(['.hero__lede', '.hero__actions', '.chips', '.hero__centre'], { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, delay: 0.35, ease: 'power2.out', overwrite: true });
     heroAuto();
+  }
+
+  /* ---------- hero scroll-out: photo pushes in, copy lifts away ---------- */
+  if (!reduced) {
+    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.4 } })
+      .fromTo('#heroMedia', { scale: 1, yPercent: 0 }, { scale: 1.18, yPercent: 8, ease: 'none' }, 0)
+      .fromTo('.hero__content', { y: 0, opacity: 1 }, { y: -90, opacity: 0, ease: 'power1.in' }, 0)
+      .fromTo('.hero__shade', { opacity: 1 }, { opacity: 0.55, ease: 'none' }, 0);
   }
 
   /* ---------- intro handoff ---------- */
@@ -404,6 +412,8 @@
     $('#centreDir').setAttribute('aria-label', 'Get directions to ' + d.name);
     if (mapReady) $('#centreMap').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(d.q) + '&z=16&output=embed';
     $('#centreMap').title = 'Map of ' + d.name;
+    $('#centreMore').href = '/' + d.page;
+    $('#centreMore').setAttribute('aria-label', 'Centre details for ' + d.name);
     if (centreStack._tw) centreStack._tw.kill();
     centreStack.innerHTML = '<div class="centre__track"></div>';
     var tr = centreStack.firstChild, keys = SLOTS.centres[c];

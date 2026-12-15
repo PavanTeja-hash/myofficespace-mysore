@@ -6,11 +6,20 @@
 <title>MyOfficeSpace | Coworking, Managed Offices and Office Interiors in Mysuru</title>
 <meta name="description" content="Coworking desks, private cabins, managed offices and turnkey office interiors across Mysuru. Centres in Jayalakshmipuram, Vijayanagar and Kuvempu Nagara.">
 <meta name="theme-color" content="#123d30">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myofficespace-mysore.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyOfficeSpace">
+<meta property="og:title" content="MyOfficeSpace | Coworking and managed offices in Mysuru">
+<meta property="og:description" content="Desks, cabins and managed offices in Jayalakshmipuram, Vijayanagar and Kuvempu Nagara. Day passes from ₹900.">
+<meta property="og:url" content="https://myofficespace-mysore.vercel.app/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200&h=630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://myofficespace-mysore.vercel.app/#org", "name": "MyOfficeSpace", "url": "https://myofficespace-mysore.vercel.app/", "description": "Coworking desks, private cabins, managed offices and turnkey office interiors in Mysuru."}, {"@type": "LocalBusiness", "@id": "https://myofficespace-mysore.vercel.app/coworking-jayalakshmipuram#centre", "name": "MyOfficeSpace Cohabitat, Jayalakshmipuram", "url": "https://myofficespace-mysore.vercel.app/coworking-jayalakshmipuram", "address": {"@type": "PostalAddress", "streetAddress": "2nd Floor, BM Habitat Mall, Gokulam Main Rd, 3rd Block, Jayalakshmipuram", "addressLocality": "Mysuru", "addressRegion": "Karnataka", "postalCode": "570012", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "20:30"}], "priceRange": "₹900 to ₹5,000 and up", "parentOrganization": {"@id": "https://myofficespace-mysore.vercel.app/#org"}}, {"@type": "LocalBusiness", "@id": "https://myofficespace-mysore.vercel.app/coworking-vijayanagar#centre", "name": "MyOfficeSpace Alpha, Vijayanagar", "url": "https://myofficespace-mysore.vercel.app/coworking-vijayanagar", "address": {"@type": "PostalAddress", "streetAddress": "Plot 1348, General Thimmaiah Rd, Vijayanagar 1st Stage", "addressLocality": "Mysuru", "addressRegion": "Karnataka", "postalCode": "570017", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "20:30"}], "priceRange": "₹900 to ₹5,500 and up", "parentOrganization": {"@id": "https://myofficespace-mysore.vercel.app/#org"}}, {"@type": "LocalBusiness", "@id": "https://myofficespace-mysore.vercel.app/coworking-kuvempu-nagara#centre", "name": "MyOfficeSpace Magnum, Kuvempu Nagara", "url": "https://myofficespace-mysore.vercel.app/coworking-kuvempu-nagara", "address": {"@type": "PostalAddress", "streetAddress": "No 1264, Anandam, 2nd Floor, Gaganachumbi Double Rd, Block K, Kuvempu Nagara", "addressLocality": "Mysuru", "addressRegion": "Karnataka", "postalCode": "570023", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "20:30"}], "priceRange": "₹900 to ₹6,000 and up", "parentOrganization": {"@id": "https://myofficespace-mysore.vercel.app/#org"}}]}</script>
+
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="is-intro">
@@ -294,7 +303,7 @@
           <div><dt>Desks from</dt><dd id="centrePrice"></dd></div>
         </dl>
         <div class="centre__map"><iframe id="centreMap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <a class="btn btn--line" id="centreDir" target="_blank" rel="noopener" href="#">Get directions</a>
+        <a class="btn btn--line" id="centreDir" target="_blank" rel="noopener" href="#">Get directions</a><a class="centre__more" id="centreMore" href="/coworking-jayalakshmipuram">Centre details <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -442,9 +451,9 @@
     <p class="foot__word" aria-hidden="true">MyOffice<em>Space</em></p>
     <div class="foot__grid">
       <div><h4>Centres</h4>
-        <p>Cohabitat: 2nd Floor, BM Habitat Mall, Gokulam Main Rd, Jayalakshmipuram, Mysuru 570012</p>
-        <p>Alpha: Plot 1348, General Thimmaiah Rd, Vijayanagar 1st Stage, Mysuru 570017</p>
-        <p>Magnum: No 1264, Anandam, 2nd Floor, Gaganachumbi Double Rd, Kuvempu Nagara, Mysuru 570023</p>
+        <p><a href="/coworking-jayalakshmipuram">Cohabitat</a>: 2nd Floor, BM Habitat Mall, Gokulam Main Rd, Jayalakshmipuram, Mysuru 570012</p>
+        <p><a href="/coworking-vijayanagar">Alpha</a>: Plot 1348, General Thimmaiah Rd, Vijayanagar 1st Stage, Mysuru 570017</p>
+        <p><a href="/coworking-kuvempu-nagara">Magnum</a>: No 1264, Anandam, 2nd Floor, Gaganachumbi Double Rd, Kuvempu Nagara, Mysuru 570023</p>
       </div>
       <div><h4>Hours</h4><p>Mon to Sat<br>9:30 am to 8:30 pm</p><p>Sunday closed</p></div>
       <div><h4>Contact</h4>
